@@ -3,6 +3,7 @@ dist/
 .vite/
 *.tsbuildinfo
 coverage/
+supabase/.temp/
 .vercel/
 .env
 .env.*
@@ -13,3 +14,6 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+.vercel
+.env*
