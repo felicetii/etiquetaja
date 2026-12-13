@@ -8,12 +8,12 @@ O EtiquetaJá é uma ferramenta gratuita de criação e impressão de etiquetas,
 
 - Dados de cadastro e autenticação necessários para criar e manter sua conta, processados pelo Supabase Auth.
 - Projetos e modelos que você escolhe salvar na nuvem, armazenados no Supabase e associados ao identificador da sua conta.
-- Rascunho em edição e preferências de impressora, armazenados localmente no navegador e separados por conta neste dispositivo.
-- Arquivos e imagens que você importa para montar etiquetas permanecem no documento local ou salvo por você. Não envie informações confidenciais se não tiver autorização para isso.
+- Rascunho em edição, preferências de impressora e histórico de visitante, armazenados localmente no navegador.
+- Arquivos e imagens importados para montar etiquetas, mantidos no documento local ou no projeto salvo por você.
 
 ## Finalidades
 
-Os dados são usados para autenticar você, disponibilizar o editor, salvar e recuperar seus projetos e modelos e manter a segurança e funcionamento do serviço.
+Os dados são usados para autenticar você, disponibilizar o editor, salvar e recuperar projetos e modelos e manter a segurança e o funcionamento do serviço.
 
 ## Compartilhamento e fornecedores
 
@@ -21,7 +21,7 @@ A autenticação e o armazenamento em nuvem usam infraestrutura Supabase. O logi
 
 ## Retenção e exclusão
 
-Os projetos e modelos salvos permanecem associados à conta enquanto não forem excluídos ou enquanto a conta e o serviço estiverem ativos. Esta versão não oferece, dentro do editor, um fluxo automatizado de exclusão integral da conta. Para solicitar acesso, correção ou exclusão de dados associados à conta, entre em contato com a Axiomatex pelo canal publicado em https://axiomatex.com.
+Projetos e modelos salvos permanecem associados à conta enquanto não forem excluídos ou enquanto a conta e o serviço estiverem ativos. Esta versão não oferece, dentro do editor, um fluxo automatizado de exclusão integral da conta. Para solicitar acesso, correção ou exclusão de dados associados à conta, entre em contato pelo canal publicado em https://axiomatex.com.
 
 Dados locais podem ser removidos nas configurações do navegador. Isso não apaga cópias já salvas na nuvem.
 

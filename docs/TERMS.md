@@ -20,7 +20,7 @@ As dimensões em milímetros e os perfis de impressora são ferramentas de confi
 
 ## 5. Disponibilidade e dados
 
-O serviço é oferecido gratuitamente e pode receber atualizações, manutenção ou interrupções. Mantenha cópias de segurança dos projetos importantes usando a exportação JSON. Não utilize o serviço como único repositório de documentos críticos.
+O serviço é oferecido gratuitamente e pode receber atualizações, manutenção ou interrupções. Mantenha cópias de segurança dos projetos importantes usando a exportação disponível. Não utilize o serviço como único repositório de documentos críticos.
 
 ## 6. Uso proibido
 
