@@ -1,83 +1,139 @@
 # EtiquetaJá
 
-**Crie, personalize e imprima etiquetas. Sem complicação.**
+**Crie, personalize e imprima etiquetas.**
 
-EtiquetaJá é um editor visual de etiquetas para uso diário. Crie uma etiqueta do zero ou comece por um modelo, organize elementos em camadas, gere QR Codes e códigos de barras, salve seus trabalhos e imprima em tamanho físico.
+O EtiquetaJá é um editor visual de etiquetas gratuito, desenvolvido pela Axiomatex. Você pode criar etiquetas do zero, personalizar modelos, adicionar QR Codes e códigos de barras e preparar seus arquivos para impressão.
 
-## Recursos
+> **Gratuito para usar.** O projeto não possui planos pagos, assinatura ou recursos bloqueados por pagamento.
 
-- Editor visual com unidades em milímetros.
-- Criação livre: textos, formas, imagens, QR Codes e códigos CODE128.
-- Seleção, movimentação, redimensionamento, rotação, duplicação e exclusão de elementos.
-- Modelos iniciais e biblioteca de modelos personalizados.
-- Biblioteca de projetos e modelos sincronizada com a conta Supabase.
-- Salvamento automático do rascunho neste dispositivo e backup/importação em JSON.
-- Cadastro e login por e-mail, recuperação de senha e login social com Google (após configurar credenciais OAuth).
-- Perfis iniciais por fabricante de impressora e campo para modelo.
-- Impressão de múltiplas cópias e ajustes de papel.
-- Interface responsiva.
-- Conta necessária para acessar o estúdio; os projetos salvos e modelos ficam vinculados ao usuário.
+## O que você pode fazer
 
-## Estado dos dados e privacidade
+- Criar etiquetas em um editor visual com medidas em milímetros.
+- Adicionar textos, formas, imagens, QR Codes e códigos de barras CODE128.
+- Selecionar, mover, redimensionar, girar, duplicar e excluir elementos.
+- Começar com modelos ou criar seus próprios layouts.
+- Salvar projetos e modelos personalizados na sua conta.
+- Importar e exportar projetos em JSON.
+- Configurar preferências e perfis iniciais de impressora.
+- Preparar múltiplas cópias e imprimir pelo navegador.
 
-O rascunho em edição e as preferências do navegador continuam locais. Projetos salvos e modelos personalizados são sincronizados com o Supabase por usuário, protegidos por Row Level Security (RLS). Na primeira entrada, a biblioteca local existente é importada quando a conta ainda não tem dados na nuvem.
+## Como os dados são armazenados
 
-A autenticação usa Supabase Auth: e-mail/senha, confirmação de e-mail, recuperação de senha e Google OAuth. O login com Google exige credenciais OAuth próprias no Google Cloud e ativação do provedor no Supabase. Para envio confiável de confirmação e recuperação em produção, configure SMTP próprio (por exemplo, Resend).
+O EtiquetaJá utiliza o Supabase para autenticação e sincronização da biblioteca de projetos e modelos.
 
-## Impressoras
+- Projetos salvos e modelos personalizados são associados à conta autenticada.
+- As tabelas do banco utilizam Row Level Security (RLS) para restringir o acesso aos dados de cada usuário.
+- O rascunho atual e algumas preferências do editor permanecem armazenados no navegador.
+- Na primeira utilização, dados locais podem ser importados para a biblioteca da conta quando ela ainda não possui registros na nuvem.
 
-Os perfis por fabricante aplicam configurações iniciais de papel e resolução, que o usuário pode ajustar. O fabricante/modelo informado não garante detecção física nem comunicação direta com a impressora. A seleção do dispositivo, calibração, corte, sensores e opções específicas continuam sob responsabilidade do driver do sistema operacional. Impressão direta por ZPL/EPL/TSPL e detecção automática exigem uma ponte local ou aplicativo desktop e não fazem parte desta versão web.
+A autenticação oferece cadastro e login por e-mail, recuperação de senha e login com Google, desde que o provedor esteja configurado no Supabase.
 
-## Desenvolvimento local
+## Impressão e compatibilidade
 
-Requisitos: Node.js 20+.
+Os perfis de fabricantes são configurações iniciais para facilitar o ajuste. Eles não representam certificação nem garantem detecção automática ou comunicação direta com um modelo específico de impressora.
+
+A impressão é realizada pelo navegador e pelo driver instalado no sistema operacional. Papel, escala, margens, resolução, calibração e alinhamento devem ser conferidos antes da produção de etiquetas em quantidade.
+
+Nesta versão, não há comunicação direta com impressoras por ZPL, EPL ou TSPL. Esse tipo de integração exigiria um serviço local ou aplicativo desktop.
+
+## Tecnologias
+
+- React
+- TypeScript
+- Vite
+- Supabase Auth e PostgreSQL
+- QR Code e JsBarcode
+- Vitest
+
+## Executar localmente
+
+### Requisitos
+
+- Node.js 20 ou superior
+- npm
+
+### Instalação
 
 ```bash
+git clone <URL_DO_REPOSITORIO>
+cd etiquetaja
 npm install
+```
+
+Crie um arquivo `.env.local` na raiz do projeto com as credenciais públicas do seu projeto Supabase:
+
+```env
+VITE_SUPABASE_URL=https://SEU_PROJETO.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=SUA_CHAVE_PUBLICA
+```
+
+Em seguida, inicie o ambiente de desenvolvimento:
+
+```bash
 npm run dev
 ```
 
-## Verificação
+## Verificações
+
+Execute os comandos abaixo antes de publicar alterações:
 
 ```bash
-npm run build
 npm run test
+npm run build
+```
+
+Para visualizar a versão de produção localmente:
+
+```bash
 npm run preview
 ```
 
-## Deploy na Vercel
+## Configuração do Supabase
 
-1. Envie este repositório para o GitHub.
-2. Na Vercel, importe o repositório.
-3. Framework preset: **Vite**; build command: `npm run build`; output: `dist`.
-4. Cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` nas variáveis de ambiente da Vercel.
-5. O arquivo `vercel.json` já configura o fallback de rotas para a SPA.
+O projeto utiliza migrations versionadas em `supabase/migrations`.
 
-## Preparação para Supabase
+Para configurar uma nova instância:
 
-1. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` no `.env.local` (local) e nas variáveis de ambiente da Vercel (produção).
-2. As migrations `initial_workspace_schema` e `optimize_owner_policies` já foram aplicadas ao projeto remoto.
-3. No Supabase Auth, configure a Site URL e os Redirect URLs para o endereço local e o domínio de produção.
-4. Para Google OAuth, crie um cliente OAuth Web no Google Cloud e cadastre o callback `https://<PROJECT_REF>.supabase.co/auth/v1/callback` no Google. Ative Google em Authentication > Sign In / Providers no Supabase e informe Client ID e Client Secret.
-5. Para e-mails de confirmação e recuperação em produção, configure SMTP próprio (Resend ou outro provedor) em Authentication > SMTP Settings.
-6. Nunca coloque chaves `service_role` ou `sb_secret` no frontend.
+1. Crie um projeto no Supabase.
+2. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` no ambiente local e no serviço de hospedagem.
+3. Aplique as migrations do diretório `supabase/migrations`.
+4. Configure a URL do site e as URLs de redirecionamento em Authentication.
+5. Se desejar login com Google, configure as credenciais OAuth no Google Cloud e habilite o provedor Google no Supabase.
+6. Configure SMTP para o envio de e-mails de autenticação em produção.
 
-## Limitações conhecidas desta versão
+**Segurança:** nunca coloque chaves `service_role`, `sb_secret`, senhas ou outros segredos no código frontend ou no repositório. O arquivo `.env.local` não deve ser versionado.
 
-- Undo/redo ainda não implementados.
-- Importação de planilhas e impressão de etiquetas com dados variáveis ainda não implementadas.
-- PDF é gerado pelo diálogo de impressão do navegador (Salvar como PDF).
-- Perfis de fabricante são presets iniciais, não uma matriz certificada de compatibilidade por modelo.
-- Impressão física precisa ser validada com os modelos de impressora, mídia e drivers disponíveis.
-- O rascunho em edição e os perfis de impressora ainda são locais ao navegador; projetos salvos e modelos personalizados já sincronizam com o Supabase.
+## Publicação
 
-## Licença
+O projeto está preparado para hospedagem como aplicação Vite/SPA. Para publicar na Vercel:
 
-MIT. Consulte `LICENSE`.
+1. Importe o repositório GitHub.
+2. Utilize o comando de build `npm run build`.
+3. Defina o diretório de saída como `dist`.
+4. Configure as variáveis de ambiente do Supabase.
+5. Cadastre o domínio de produção nas URLs permitidas do Supabase Auth.
 
-## Documentos do projeto
+O arquivo `vercel.json` contém a configuração de fallback para as rotas da aplicação.
+
+## Limitações conhecidas
+
+- Desfazer e refazer (undo/redo) ainda não estão implementados.
+- Importação de planilhas e geração de etiquetas em lote a partir de dados variáveis ainda não estão disponíveis.
+- A opção de PDF utiliza o diálogo de impressão do navegador (Salvar como PDF).
+- Perfis de impressora são presets editáveis, não uma lista certificada de compatibilidade.
+- A impressão física deve ser testada com a impressora, mídia e driver utilizados.
+- O rascunho em edição e algumas preferências continuam locais ao navegador.
+
+## Documentação
 
 - [Aviso de Privacidade](docs/PRIVACY.md)
 - [Termos de Uso](docs/TERMS.md)
-- [Seguran�a](SECURITY.md)
+- [Política de Segurança](SECURITY.md)
 
+## Licença
+
+Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).
+
+---
+
+Desenvolvido pela **Axiomatex**.
